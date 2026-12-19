@@ -108,8 +108,7 @@ h2 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transf
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .gal figure{overflow:hidden;border-radius:16px;position:relative}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.gal figure:hover img{transform:scale(1.045)}
+.gal img{width:100%;height:100%;object-fit:cover}
 .gal figcaption{position:absolute;left:14px;bottom:12px;background:rgba(22,18,14,.78);color:var(--cream);font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px)}
 .gal .g1{grid-column:1/6;aspect-ratio:4/5;border-radius:999px 999px 16px 16px}
 .g2{grid-column:6/10;aspect-ratio:4/5;margin-top:64px}
@@ -202,7 +201,6 @@ nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1);transform-orig
 @keyframes ltr-in{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
 @keyframes dot-pop{0%{transform:translateY(112%) scale(.4)}70%{transform:translateY(-4%) scale(1.18)}100%{transform:none}}
 @keyframes arch-in{from{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px)}to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
-@keyframes img-settle{from{transform:translate3d(0,var(--py,0),0) scale(1.24)}to{transform:translate3d(0,var(--py,0),0) scale(1.12)}}
 .kicker{animation:rise-in .9s var(--ease-out) .05s both}
 h1 .mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
 h1 .ltr{display:inline-block;animation:ltr-in 1.05s var(--ease-out) calc(.12s + var(--i)*.07s) both;will-change:transform}
@@ -211,8 +209,8 @@ h1 .ltr.dot{animation:dot-pop .9s var(--ease-out) calc(.12s + var(--i)*.07s) bot
 .cta-row{animation:rise-in .9s var(--ease-out) .68s both}
 .proof{animation:rise-in .9s var(--ease-out) .8s both}
 .hero .arch{animation:arch-in 1.25s var(--ease-io) .25s backwards}
-.hero .arch img,.story .arch img{transform:translate3d(0,var(--py,0),0) scale(1.12);will-change:transform}
-.hero .arch img{animation:img-settle 1.6s var(--ease-out) .25s backwards}
+/* photos sit at natural scale: no zoom, no extra crop */
+.hero .arch img,.story .arch img,.gal img{transform:none;animation:none}
 .rail{animation:rise-in 1.2s var(--ease-out) 1s both}
 
 /* neon scissors: layered glow + snip */
@@ -254,10 +252,8 @@ html.js .sec-head h2{overflow:hidden}
 html.js .sec-head h2 .h2-in{display:block;transform:translateY(105%);transition:transform 1s var(--ease-out)}
 html.js .sec-head.in h2 .h2-in{transform:none}
 .gal figure,html.js .gal figure.rv,html.js .gal figure.rv.in{transform:translate3d(0,var(--py,0),0)}
-html.js .gal img{clip-path:inset(0 0 100% 0);transition:transform .8s var(--ease-out),clip-path 1.15s var(--ease-io)}
+html.js .gal img{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--ease-io)}
 html.js .gal figure.in img{clip-path:inset(0 0 0 0)}
-.gal img{transform:scale(var(--ps,1));will-change:transform}
-.gal figure:hover{--ps:1.06}
 .gal figcaption{transition:transform .5s var(--ease-out),opacity .5s var(--ease-out)}
 .gal figure:hover figcaption{transform:translateY(-4px)}
 
@@ -327,12 +323,11 @@ h1 .ltr.dot{animation:dot-pop 1.1s var(--ease-out) .8s both,dot-bounce 2.2s ease
 .proof div:nth-child(2) b{animation-delay:.5s}.proof div:nth-child(3) b{animation-delay:1s}
 @keyframes proof-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09);color:var(--orange-deep)}}
 
-/* arch photo: reveal + endless slow zoom; whole arch gently bobs */
-@keyframes arch-bob{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-12px) rotate(.4deg)}}
-@keyframes kenburns{from{transform:translate3d(0,var(--py,0),0) scale(1.12)}to{transform:translate3d(0,var(--py,0),0) scale(1.24)}}
+/* arch photo: clip reveal only, photo at natural scale (no zoom/crop);
+   the whole arch frame gently bobs instead */
+@keyframes arch-bob{from{transform:translate3d(0,var(--py,0),0) rotate(-.4deg)}to{transform:translate3d(0,calc(var(--py,0px) - 12px),0) rotate(.4deg)}}
 .hero .arch{animation:arch-in 1.5s var(--ease-io) .35s backwards,arch-bob 5.5s ease-in-out 2s infinite alternate}
-.hero .arch img{animation:img-settle 1.9s var(--ease-out) .35s backwards,kenburns 11s ease-in-out 2.3s infinite alternate}
-.story .arch img{animation:kenburns 13s ease-in-out infinite alternate}
+.story .arch{animation:arch-bob 6.5s ease-in-out infinite alternate}
 
 /* rotating sticker badge on the arch */
 .badge{position:absolute;z-index:3;width:104px;height:104px;left:-14px;bottom:26px;pointer-events:none;
@@ -380,10 +375,7 @@ html.js .sec-head h2 .h2-in{transition-duration:1.25s}
 .item.in .price{animation:price-pop .8s var(--ease-out) calc(var(--d,0)*110ms + .35s) both}
 @keyframes price-pop{0%{transform:scale(.6) rotate(-6deg);color:var(--orange)}100%{transform:none}}
 
-/* gallery photos keep drifting */
-.gal img{animation:gal-drift 9s ease-in-out infinite alternate}
-.gal figure:nth-child(2n) img{animation-duration:11s;animation-direction:alternate-reverse}
-@keyframes gal-drift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-8px)}}
+/* gallery photos stay at natural scale: no drift, no zoom, no extra crop */
 .gal figcaption{animation:cap-bob 3.6s ease-in-out infinite alternate}
 @keyframes cap-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 
@@ -653,7 +645,7 @@ document.querySelectorAll('.num b').forEach(b=>{
 /* --- parallax + progress + marquee velocity (single rAF, transform only) --- */
 const pxEls=[];
 const addPx=(sel,speed,prop)=>document.querySelectorAll(sel).forEach(el=>pxEls.push({el,speed,prop:prop||'--py'}));
-addPx('.hero .arch img',.10); addPx('.story .arch img',.07);
+addPx('.hero .arch',.035); addPx('.story .arch',.03);
 document.querySelectorAll('.gal figure').forEach((el,i)=>pxEls.push({el,speed:(i%2?-.045:.05),prop:'--py'}));
 addPx('.foot-big',-.06,'--fx');
 const header=document.querySelector('header'),bar2=document.getElementById('scrollBar'),
