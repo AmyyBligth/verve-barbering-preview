@@ -7,6 +7,7 @@
 <meta name="description" content="Verve Barbering at 433 Crown Street, Surry Hills. Cut and styling, beardcare, men's perm and colour, with the Offset coffee and matcha bar inside.">
 <meta property="og:title" content="Verve Barbering — New location. New era.">
 <meta property="og:description" content="Surry Hills' premium barbershop. Book a chair at 433 Crown Street.">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -186,15 +187,143 @@ footer{background:var(--ink);color:var(--cream);padding-block:64px 40px;overflow
   .neon{animation:none}
   .gal img,.cta,.opts button{transition:none}
 }
+
+/* ===== professional motion layer (refs: Awwwards editorial / barbershop posters) =====
+   masked kinetic type, clip-path image reveals, layered parallax, velocity marquee,
+   magnetic-feel CTAs, neon glow. transform/opacity/clip-path only. */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.76,0,.24,1)}
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:60;pointer-events:none}
+.scroll-progress i{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
+header{transition:box-shadow .4s var(--ease-out)}
+header.scrolled{box-shadow:0 18px 40px -24px rgba(22,18,14,.45)}
+nav a{position:relative;padding-block:4px}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease-out)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1);transform-origin:0 50%}
+.brand svg path{transform-origin:60px 92px;transition:transform .6s var(--ease-out)}
+.brand:hover svg path:first-child{transform:rotate(-7deg)}
+.brand:hover svg path:nth-child(2){transform:rotate(7deg)}
+
+/* hero entrance choreography */
+@keyframes rise-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes ltr-in{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
+@keyframes dot-pop{0%{transform:translateY(112%) scale(.4)}70%{transform:translateY(-4%) scale(1.18)}100%{transform:none}}
+@keyframes arch-in{from{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px)}to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
+@keyframes img-settle{from{transform:translate3d(0,var(--py,0),0) scale(1.24)}to{transform:translate3d(0,var(--py,0),0) scale(1.12)}}
+.kicker{animation:rise-in .9s var(--ease-out) .05s both}
+h1 .mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ltr{display:inline-block;animation:ltr-in 1.05s var(--ease-out) calc(.12s + var(--i)*.07s) both;will-change:transform}
+h1 .ltr.dot{animation:dot-pop .9s var(--ease-out) calc(.12s + var(--i)*.07s) both}
+.lede{animation:rise-in .9s var(--ease-out) .55s both}
+.cta-row{animation:rise-in .9s var(--ease-out) .68s both}
+.proof{animation:rise-in .9s var(--ease-out) .8s both}
+.hero .arch{animation:arch-in 1.25s var(--ease-io) .25s backwards}
+.hero .arch img,.story .arch img{transform:translate3d(0,var(--py,0),0) scale(1.12);will-change:transform}
+.hero .arch img{animation:img-settle 1.6s var(--ease-out) .25s backwards}
+.rail{animation:rise-in 1.2s var(--ease-out) 1s both}
+
+/* neon scissors: layered glow + snip */
+.neon{animation:neon-glow 3.6s ease-in-out infinite}
+@keyframes neon-glow{
+ 0%,100%{opacity:1;filter:drop-shadow(0 0 6px rgba(61,123,255,.85)) drop-shadow(0 0 22px rgba(61,123,255,.45))}
+ 88%{opacity:1}
+ 90%{opacity:.35;filter:drop-shadow(0 0 2px rgba(61,123,255,.4))}
+ 92%{opacity:1;filter:drop-shadow(0 0 10px rgba(61,123,255,.95)) drop-shadow(0 0 30px rgba(61,123,255,.6))}
+ 95%{opacity:.55}
+ 97%,100%{opacity:1;filter:drop-shadow(0 0 6px rgba(61,123,255,.85)) drop-shadow(0 0 22px rgba(61,123,255,.45))}}
+.neon .blade{transform-origin:60px 72px}
+.neon .blade-a{animation:snip-a 3.6s var(--ease-io) infinite}
+.neon .blade-b{animation:snip-b 3.6s var(--ease-io) infinite}
+@keyframes snip-a{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-4.5deg)}94%{transform:rotate(1.5deg)}}
+@keyframes snip-b{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(4.5deg)}94%{transform:rotate(-1.5deg)}}
+
+/* CTAs: shine sweep + lift */
+.cta,.book-pill{position:relative;overflow:hidden;isolation:isolate}
+.cta::after,.book-pill::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(247,241,229,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease-out)}
+.cta:hover::after,.book-pill:hover::after{transform:translateX(120%)}
+.cta:hover{transform:translateY(-2px)}
+.book-pill:hover{transform:translateY(-1px)}
+.cta-alt{position:relative;text-decoration:none}
+.cta-alt::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--orange);transform:scaleX(.35);transform-origin:0 50%;transition:transform .45s var(--ease-out)}
+.cta-alt:hover::after{transform:scaleX(1)}
+
+/* marquee: velocity skew + pause on hover */
+.marquee{transform:rotate(-1.2deg) skewX(var(--skew,0deg)) scale(1.02);transition:transform .45s var(--ease-out)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track{will-change:transform}
+
+/* scroll reveals (JS-gated; visible without JS) */
+html.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(var(--d,0)*90ms)}
+html.js .rv.rv-left{transform:translateX(-36px)}
+html.js .rv.rv-clip{transform:none;clip-path:inset(0 0 100% 0);transition:opacity .9s var(--ease-out),clip-path 1.1s var(--ease-io);transition-delay:calc(var(--d,0)*90ms)}
+html.js .rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+html.js .sec-head h2{overflow:hidden}
+html.js .sec-head h2 .h2-in{display:block;transform:translateY(105%);transition:transform 1s var(--ease-out)}
+html.js .sec-head.in h2 .h2-in{transform:none}
+.gal figure,html.js .gal figure.rv,html.js .gal figure.rv.in{transform:translate3d(0,var(--py,0),0)}
+html.js .gal img{clip-path:inset(0 0 100% 0);transition:transform .8s var(--ease-out),clip-path 1.15s var(--ease-io)}
+html.js .gal figure.in img{clip-path:inset(0 0 0 0)}
+.gal img{transform:scale(var(--ps,1));will-change:transform}
+.gal figure:hover{--ps:1.06}
+.gal figcaption{transition:transform .5s var(--ease-out),opacity .5s var(--ease-out)}
+.gal figure:hover figcaption{transform:translateY(-4px)}
+
+/* menu rows: sweep + slide */
+.item{overflow:hidden}
+.item::before{content:"";position:absolute;inset:0;background:rgba(232,90,23,.09);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--ease-out)}
+.item:hover::before{transform:scaleX(1)}
+.item>*{position:relative;transition:transform .5s var(--ease-out),color .3s var(--ease-out)}
+.item:hover h3{transform:translateX(10px)}
+.item:hover .no{transform:rotate(-8deg) scale(1.15)}
+.item:hover .price{color:var(--orange-deep);transform:translateX(-6px)}
+
+/* authority numbers + team chips */
+.num b{display:inline-block}
+.team span{transition:transform .35s var(--ease-out),background .35s var(--ease-out),color .35s var(--ease-out)}
+.team span:hover{transform:translateY(-3px) rotate(-1deg);background:var(--orange);color:var(--ink)}
+.offset-grid div{transition:transform .5s var(--ease-out)}
+.offset-grid div:hover{transform:translateY(-6px)}
+.hours div{transition:background .3s var(--ease-out)}
+.hours div:hover{background:rgba(232,90,23,.08)}
+
+/* quiz microinteractions */
+.qstep legend{position:relative}
+.opts button{position:relative;overflow:hidden}
+.opts button:hover{transform:translateY(-2px)}
+.opts button[aria-pressed="true"]{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(232,90,23,.8)}
+.opts button[aria-pressed="true"]::after{content:"✓";margin-left:9px;font-weight:900;animation:check-pop .45s var(--ease-out) both}
+@keyframes check-pop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+.progress i{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease-out);position:relative}
+#summary.pop{animation:summary-pop .5s var(--ease-out) both}
+@keyframes summary-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.quiz .cta.ready{animation:ready-pulse 1.8s ease-in-out infinite}
+@keyframes ready-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,90,23,.55)}50%{box-shadow:0 0 0 12px rgba(232,90,23,0)}}
+
+/* footer kinetic */
+.foot-big{transform:translate3d(var(--fx,0),0,0);will-change:transform}
+.foot-big .dot{display:inline-block;animation:dot-breathe 3.2s ease-in-out infinite}
+@keyframes dot-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .marquee-track{animation:slide 90s linear infinite!important}
+ .neon,.neon .blade{animation:none!important;filter:drop-shadow(0 0 10px rgba(61,123,255,.75))}
+ html.js .rv,html.js .sec-head h2 .h2-in,html.js .gal img{opacity:1!important;transform:none!important;clip-path:none!important}
+ .hero .arch img,.story .arch img{transform:none}
+ .gal figure{transform:none}
+ .scroll-progress{display:none}
+}
+
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bar">
     <a class="brand" href="#top" aria-label="Verve Barbering home">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 12 L56 104 L62 92 L30 12 Z" fill="currentColor"/><path d="M106 12 L64 104 L58 92 L90 12 Z" fill="currentColor" opacity=".55"/><circle cx="60" cy="100" r="7" fill="#e85a17"/></svg>
-      VERVE<span class="dot">.</span>
+      <span>VERVE<span class="dot">.</span></span>
     </a>
     <nav aria-label="Sections">
       <a href="#menu">Menu</a><a href="#work">Work</a><a href="#samuel">Samuel</a><a href="#offset">Offset</a><a href="#visit">Visit</a>
@@ -207,13 +336,13 @@ footer{background:var(--ink);color:var(--cream);padding-block:64px 40px;overflow
 <section class="hero" id="top">
   <svg class="neon" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
     <circle cx="34" cy="92" r="16"/><circle cx="86" cy="92" r="16"/>
-    <path d="M44 80 L96 14"/><path d="M76 80 L24 14"/>
+    <path class="blade blade-a" d="M44 80 L96 14"/><path class="blade blade-b" d="M76 80 L24 14"/>
   </svg>
   <p class="rail" aria-hidden="true">433 CROWN ST — SURRY HILLS</p>
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">New location. New era.</p>
-      <h1>Ver<span class="outline">ve</span><span class="dot">.</span></h1>
+      <h1 aria-label="Verve."><span class="mask" aria-hidden="true"><span class="ltr" style="--i:0">V</span></span><span class="mask" aria-hidden="true"><span class="ltr" style="--i:1">e</span></span><span class="mask" aria-hidden="true"><span class="ltr" style="--i:2">r</span></span><span class="mask" aria-hidden="true"><span class="ltr outline" style="--i:3">v</span></span><span class="mask" aria-hidden="true"><span class="ltr outline" style="--i:4">e</span></span><span class="mask" aria-hidden="true"><span class="ltr dot" style="--i:5">.</span></span></h1>
       <p class="lede">Surry Hills' premium barbershop, rebuilt on Crown Street. Cut and styling, beardcare, men's perm and colour — with a coffee and matcha bar inside the shop.</p>
       <div class="cta-row">
         <a class="cta" href="#book">Book on WhatsApp</a>
@@ -384,9 +513,76 @@ const words=["Cut & Style","Men's Perm","Colour","Beardcare","Offset Coffee","Ma
 const seq=words.map((w,i)=>`<span class="${i%2?'o':''}">${w}</span><span aria-hidden="true">✂</span>`).join("");
 document.getElementById('mq').innerHTML=seq+seq;
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* --- scroll reveals: stagger children, masked h2, clip images --- */
+document.querySelectorAll('.reveal').forEach(el=>el.classList.remove('reveal'));
+const rv=(sel,type)=>document.querySelectorAll(sel).forEach((el,i)=>{
+  el.classList.add('rv'); if(type)el.classList.add(type);
+  el.style.setProperty('--d', i%6);
+});
+document.querySelectorAll('.sec-head h2').forEach(h=>{h.innerHTML='<span class="h2-in">'+h.innerHTML+'</span>'});
+rv('.sec-head'); rv('.sec-head p','rv-left');
+rv('.menu .item'); rv('.gal figure'); rv('.nums .num'); rv('.story > *');
+rv('.offset-grid > div'); rv('.quiz .qstep'); rv('.visit > *'); rv('.hours > div');
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* --- count-up authority numbers --- */
+const fmt=(v,dec)=>dec?v.toFixed(1):Math.round(v).toLocaleString('en-AU');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const el=e.target,target=parseFloat(el.dataset.count),dec=el.dataset.count.includes('.');
+  const suffix=el.querySelector('i')?el.querySelector('i').outerHTML:'';
+  if(reduced){el.innerHTML=fmt(target,dec)+suffix;return}
+  const t0=performance.now(),dur=1400;
+  const tick=t=>{const k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,4);
+    el.innerHTML=fmt(target*ease,dec)+suffix;
+    if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}),{threshold:.4});
+document.querySelectorAll('.num b').forEach(b=>{
+  const raw=b.textContent.replace(/[^0-9.]/g,'');
+  if(raw){b.dataset.count=raw.replace(/,/g,'');cio.observe(b)}
+});
+
+/* --- parallax + progress + marquee velocity (single rAF, transform only) --- */
+const pxEls=[];
+const addPx=(sel,speed,prop)=>document.querySelectorAll(sel).forEach(el=>pxEls.push({el,speed,prop:prop||'--py'}));
+addPx('.hero .arch img',.10); addPx('.story .arch img',.07);
+document.querySelectorAll('.gal figure').forEach((el,i)=>pxEls.push({el,speed:(i%2?-.045:.05),prop:'--py'}));
+addPx('.foot-big',-.06,'--fx');
+const header=document.querySelector('header'),bar2=document.getElementById('scrollBar'),
+      mq=document.querySelector('.marquee');
+let ticking=false,lastY=scrollY,skewTimer=0;
+const onScroll=()=>{
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY,vh=innerHeight;
+    header.classList.toggle('scrolled',y>40);
+    const max=document.documentElement.scrollHeight-vh;
+    if(bar2)bar2.style.transform='scaleX('+(max>0?y/max:0)+')';
+    if(!reduced){
+      for(const {el,speed,prop} of pxEls){
+        const r=el.getBoundingClientRect();
+        if(r.bottom<-80||r.top>vh+80)continue;
+        const off=(r.top+r.height/2-vh/2)*-speed;
+        el.style.setProperty(prop,off.toFixed(1)+'px');
+      }
+      const vel=Math.max(-4,Math.min(4,(y-lastY)*.06));
+      mq.style.setProperty('--skew',vel.toFixed(2)+'deg');
+      clearTimeout(skewTimer);skewTimer=setTimeout(()=>mq.style.setProperty('--skew','0deg'),140);
+    }
+    lastY=y; ticking=false;
+  });
+};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll,{passive:true});
+onScroll();
+
+/* --- quiz --- */
 const state={};
 const send=document.getElementById('send'),summary=document.getElementById('summary'),bar=document.getElementById('bar');
 document.querySelectorAll('.opts').forEach(group=>{
@@ -396,9 +592,11 @@ document.querySelectorAll('.opts').forEach(group=>{
     btn.setAttribute('aria-pressed','true');
     state[group.dataset.key]=btn.textContent.trim();
     const done=Object.keys(state).length;
-    bar.style.width=(done/3*100)+'%';
+    bar.style.transform='scaleX('+(done/3)+')';
     const parts=[state.service,state.day,state.time].filter(Boolean);
     summary.textContent=parts.length?('Your chair: '+parts.join(' · ')):'';
+    summary.classList.remove('pop'); void summary.offsetWidth; summary.classList.add('pop');
+    send.classList.toggle('ready',done===3);
     const msg=`Hi Verve, I'd like to book ${state.service||'a chair'}${state.day?' on '+state.day:''}${state.time?' ('+state.time.toLowerCase()+')':''}. What times do you have?`;
     send.href='https://wa.me/61285920583?text='+encodeURIComponent(msg);
   });
